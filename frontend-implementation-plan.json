@@ -1,0 +1,248 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Patni Naturals marketing website (React + TS + Tailwind)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build a responsive single-page marketing site for “Patni Naturals” with Home, About, Products, Quality/Process, and Contact sections and primary navigation to each.",
+      "acceptanceCriteria": [
+        "Site renders correctly on mobile, tablet, and desktop screen sizes.",
+        "Primary navigation links scroll to or route to Home, About, Products, Quality/Process, and Contact sections/pages.",
+        "All visible brand name text uses the spelling \"Patni Naturals\".",
+        "All user-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main single-page layout with semantic sections (Home, About, Products, Quality/Process, Contact) and stable section ids for navigation; ensure all user-facing copy is in English and brand name is spelled “Patni Naturals” everywhere."
+        },
+        {
+          "path": "frontend/src/components/site/HeaderNav.tsx",
+          "operation": "create",
+          "description": "Create a responsive header with primary navigation links that scroll to the required sections; use shadcn-ui components (e.g., Button) for consistent interactions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/site/Footer.tsx",
+          "operation": "create",
+          "description": "Create a footer including business name “Patni Naturals” and essential contact details, matching the site theme."
+        },
+        {
+          "path": "frontend/src/components/site/sections/HomeSection.tsx",
+          "operation": "create",
+          "description": "Create the Home section with hero content and key value proposition; wire in the required hero/banner image asset and ensure responsive layout."
+        },
+        {
+          "path": "frontend/src/components/site/sections/AboutSection.tsx",
+          "operation": "create",
+          "description": "Create the About section with an English brand story for Patni Naturals using semantic headings and readable typography."
+        },
+        {
+          "path": "frontend/src/components/site/sections/ProductsSection.tsx",
+          "operation": "create",
+          "description": "Create the Products section container and wire it to the products data and product card grid (implemented in REQ-3)."
+        },
+        {
+          "path": "frontend/src/components/site/sections/QualitySection.tsx",
+          "operation": "create",
+          "description": "Create the Quality/Process section with high-level sourcing/quality notes in English and clear scannable structure."
+        },
+        {
+          "path": "frontend/src/components/site/sections/ContactSection.tsx",
+          "operation": "create",
+          "description": "Create the Contact section layout that includes contact details and embeds the inquiry form component (implemented in REQ-4)."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the app renders the newly created App component and that the global providers (React Query, InternetIdentityProvider) remain intact."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Apply a consistent spice/masala brand visual theme (warm palette, typography, spacing, buttons/cards/sections) and avoid blue-and-purple as the primary palette.",
+      "acceptanceCriteria": [
+        "A consistent, distinct theme is applied across all pages/sections (not default styling).",
+        "Theme avoids blue-and-purple as the primary palette.",
+        "Typography scale and spacing feel consistent across headings, body text, and UI elements."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global Tailwind base styles and CSS variables for a warm spice-toned theme (e.g., saffron/terracotta/cinnamon neutrals) and consistent typography/spacing; avoid blue-and-purple as the primary palette."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust/extend Tailwind theme tokens if needed to support the chosen warm palette and consistent radii/shadows, keeping configuration aligned with the existing shadcn/ui variable-driven color system."
+        },
+        {
+          "path": "frontend/src/components/site/Section.tsx",
+          "operation": "create",
+          "description": "Create a small layout helper component for consistent section padding, max width, and heading spacing across all sections (composed using Tailwind utility classes)."
+        },
+        {
+          "path": "frontend/src/components/site/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create a themed product card presentation using shadcn-ui Card primitives (or composed equivalents) for consistent hierarchy and spacing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/site/ContactForm.tsx",
+          "operation": "create",
+          "description": "Style inputs/buttons/validation states consistently using shadcn-ui form-related components (e.g., Input/Textarea/Label/Button) without modifying frontend/src/components/ui. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement a Products section that supports multiple products with name, description, and optional attributes, rendered as responsive cards with clear hierarchy.",
+      "acceptanceCriteria": [
+        "Products are displayed as a responsive grid/list of cards.",
+        "Each product card shows at minimum a product name and short description.",
+        "Products render cleanly on small screens without overflow or unreadable text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/products.ts",
+          "operation": "create",
+          "description": "Add a typed static products list for Patni Naturals (name, short description, and optional attributes like Spice level / Best for / Packaging) to drive the Products section."
+        },
+        {
+          "path": "frontend/src/components/site/sections/ProductsSection.tsx",
+          "operation": "modify",
+          "description": "Render the products list as a responsive grid of cards with a clear visual hierarchy; ensure wrapping and spacing behave well on small screens."
+        },
+        {
+          "path": "frontend/src/components/site/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Ensure the card layout cleanly supports optional attributes (e.g., small badges/rows) while maintaining readability and responsive behavior; use shadcn-ui Card/Badge where available. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a Contact inquiry form (name, phone/email, message) that calls the backend to persist inquiries and shows loading + success/failure states.",
+      "acceptanceCriteria": [
+        "Inquiry form includes fields: name, phone or email, and message, with basic validation (required fields).",
+        "On submit, the frontend calls a backend method and shows a loading state.",
+        "On success, the form clears and a success confirmation is shown.",
+        "On failure, an error message is shown and the form input is preserved.",
+        "Submitted inquiries persist in the canister (survive page refresh)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/backendClient.ts",
+          "operation": "create",
+          "description": "Create a small typed client wrapper that uses the existing core-infrastructure backend connection configuration to call the backendInterface methods (saveContact, getContacts) from the frontend; keep it frontend-only and focused on invoking backend capabilities."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveContactInquiry.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook for submitting contact inquiries (loading/success/error state handling) using the backend client."
+        },
+        {
+          "path": "frontend/src/components/site/ContactForm.tsx",
+          "operation": "modify",
+          "description": "Implement the inquiry form UI with required field validation, labeled inputs, loading state, success confirmation, and error handling that preserves user input on failure; use shadcn-ui Input/Textarea/Label/Button components without editing frontend/src/components/ui. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/site/sections/ContactSection.tsx",
+          "operation": "modify",
+          "description": "Wire the ContactForm into the Contact section and ensure both business contact details and inquiry form are present and responsive."
+        },
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "If needed, align local types used by the new backend client wrapper with the declared backendInterface signatures (without changing the contract)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add basic SEO/sharing metadata and ensure accessible, semantic structure (headings, labels, keyboard navigation).",
+      "acceptanceCriteria": [
+        "Document title includes \"Patni Naturals\".",
+        "Meta description is present and in English.",
+        "Form inputs have visible labels and/or accessible names.",
+        "Keyboard navigation works for main navigation and form submission."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add/confirm SEO metadata: title including “Patni Naturals”, English meta description, and favicon link (using the generated logo asset)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure semantic heading structure (single H1 in hero, logical H2 section headings), skip-to-content/landmark-friendly structure where appropriate, and keyboard-focusable navigation links/buttons."
+        },
+        {
+          "path": "frontend/src/components/site/HeaderNav.tsx",
+          "operation": "modify",
+          "description": "Ensure navigation is keyboard accessible (tab order, visible focus styles) and links correctly scroll to section targets."
+        },
+        {
+          "path": "frontend/src/components/site/ContactForm.tsx",
+          "operation": "modify",
+          "description": "Ensure all form controls have visible labels and/or accessible names, required field indicators are accessible, and submit is keyboard-operable."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add global focus-visible styling and baseline typography (e.g., readable line-height) to support accessibility and consistent presentation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Include generated brand images (logo, hero banner, icon set) as static frontend assets and use them in the UI.",
+      "acceptanceCriteria": [
+        "Generated images are present under frontend/public/assets/generated.",
+        "The logo image is displayed in the header/navigation and/or footer.",
+        "A hero/banner image is displayed on the Home section/page.",
+        "No backend endpoints are used to serve static images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/patni-naturals-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo asset at the exact path frontend/public/assets/generated/patni-naturals-logo.dim_512x512.png for direct static referencing from the frontend."
+        },
+        {
+          "path": "frontend/public/assets/generated/patni-naturals-hero.dim_1600x700.png",
+          "operation": "create",
+          "description": "Add the generated hero/banner asset at the exact path frontend/public/assets/generated/patni-naturals-hero.dim_1600x700.png for direct static referencing from the frontend."
+        },
+        {
+          "path": "frontend/public/assets/generated/spice-icons-set.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated icon set at the exact path frontend/public/assets/generated/spice-icons-set.dim_512x512.png for direct static referencing from the frontend."
+        },
+        {
+          "path": "frontend/src/components/site/HeaderNav.tsx",
+          "operation": "modify",
+          "description": "Display the logo image (frontend/public/assets/generated/patni-naturals-logo.dim_512x512.png) in the header/navigation with appropriate alt text and sizing; use shadcn-ui components for layout where helpful. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/site/sections/HomeSection.tsx",
+          "operation": "modify",
+          "description": "Display the hero/banner image (frontend/public/assets/generated/patni-naturals-hero.dim_1600x700.png) in the Home hero area, ensuring responsive scaling/cropping and readable overlay content."
+        },
+        {
+          "path": "frontend/src/components/site/sections/QualitySection.tsx",
+          "operation": "modify",
+          "description": "Use the icon set image (frontend/public/assets/generated/spice-icons-set.dim_512x512.png) to visually support quality/process highlights (e.g., as a decorative/supporting visual), ensuring accessible fallbacks/alt handling where appropriate."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Reference the generated logo as the favicon (frontend/public/assets/generated/patni-naturals-logo.dim_512x512.png) if appropriate for the build setup; keep assets served statically by the frontend only."
+        }
+      ]
+    }
+  ]
+}

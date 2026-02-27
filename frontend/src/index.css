@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        /* Warm spice palette - saffron, terracotta, cinnamon tones */
+        --background: 0.98 0.01 45;
+        --foreground: 0.25 0.02 35;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.02 35;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 35;
+        --primary: 0.55 0.15 35;
+        --primary-foreground: 0.98 0.01 45;
+        --secondary: 0.92 0.04 50;
+        --secondary-foreground: 0.35 0.03 35;
+        --muted: 0.95 0.02 45;
+        --muted-foreground: 0.50 0.03 35;
+        --accent: 0.65 0.18 25;
+        --accent-foreground: 0.98 0.01 45;
+        --destructive: 0.55 0.22 15;
+        --destructive-foreground: 0.98 0.01 45;
+        --border: 0.88 0.03 45;
+        --input: 0.88 0.03 45;
+        --ring: 0.55 0.15 35;
+        --chart-1: 0.65 0.18 25;
+        --chart-2: 0.55 0.15 35;
+        --chart-3: 0.70 0.12 45;
+        --chart-4: 0.45 0.10 30;
+        --chart-5: 0.60 0.14 40;
+    }
+
+    .dark {
+        --background: 0.18 0.02 35;
+        --foreground: 0.95 0.02 45;
+        --card: 0.22 0.02 35;
+        --card-foreground: 0.95 0.02 45;
+        --popover: 0.20 0.02 35;
+        --popover-foreground: 0.95 0.02 45;
+        --primary: 0.70 0.16 40;
+        --primary-foreground: 0.18 0.02 35;
+        --secondary: 0.28 0.03 35;
+        --secondary-foreground: 0.95 0.02 45;
+        --muted: 0.30 0.03 35;
+        --muted-foreground: 0.65 0.03 40;
+        --accent: 0.65 0.18 25;
+        --accent-foreground: 0.95 0.02 45;
+        --destructive: 0.60 0.20 15;
+        --destructive-foreground: 0.95 0.02 45;
+        --border: 0.35 0.03 35;
+        --input: 0.35 0.03 35;
+        --ring: 0.70 0.16 40;
+        --chart-1: 0.65 0.18 25;
+        --chart-2: 0.70 0.16 40;
+        --chart-3: 0.75 0.14 45;
+        --chart-4: 0.55 0.12 30;
+        --chart-5: 0.68 0.15 40;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+        line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        line-height: 1.2;
+        font-weight: 600;
+    }
+
+    /* Focus visible styles for accessibility */
+    *:focus-visible {
+        @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+    }
+}
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}

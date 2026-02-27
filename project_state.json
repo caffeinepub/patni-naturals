@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Website project for a masala/spice business called \"Patni Naturals\".",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal brand logo mark with wordmark, warm spice-toned palette (patni-naturals-logo.dim_512x512.png)\n- Wide hero banner featuring spices/masala ingredients in an elegant, clean composition (patni-naturals-hero.dim_1600x700.png)\n- Set of 4 simple spice-themed outline icons (mortar-pestle, chili, turmeric, cumin) in a consistent style (spice-icons-set.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-marketing-website-for-the-masala-spices-business-named-patni-naturals-with-english-user-facing-copy-and-the-following-pages-sections-home-hero-key-value-proposition-about-brand-story-products-list-of-masala-spice-offerings-quality-process-high-level-sourcing-quality-notes-and-contact-business-contact-details-inquiry-form",
+      "title": "Create a responsive marketing website for the masala/spices business named \"Patni Naturals\" with English user-facing copy and the following pages/sections: Home (hero + key value proposition), About (brand story), Products (list of masala/spice offerings), Quality/Process (high-level sourcing/quality notes), and Contact (business contact details + inquiry form).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-coherent-visual-theme-appropriate-for-a-spice-masala-brand-and-apply-it-consistently-across-the-site-colors-typography-spacing-buttons-cards-and-section-styling-do-not-use-a-blue-and-purple-color-scheme",
+      "title": "Implement a coherent visual theme appropriate for a spice/masala brand and apply it consistently across the site (colors, typography, spacing, buttons, cards, and section styling). Do not use a blue-and-purple color scheme.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-products-section-page-that-supports-multiple-product-entries-name-short-description-and-optional-attributes-like-spice-level-best-for-or-packaging-and-displays-them-as-responsive-cards-with-clear-hierarchy",
+      "title": "Add a Products section/page that supports multiple product entries (name, short description, and optional attributes like \"Spice level\", \"Best for\", or \"Packaging\") and displays them as responsive cards with clear hierarchy.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-section-page-with-an-inquiry-form-name-phone-email-message-submitting-the-form-should-store-the-inquiry-in-the-backend-canister-and-show-a-success-failure-state-in-the-ui",
+      "title": "Add a Contact section/page with an inquiry form (name, phone/email, message). Submitting the form should store the inquiry in the backend canister and show a success/failure state in the UI.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-seo-and-sharing-metadata-for-patni-naturals-page-title-description-favicon-if-available-and-ensure-the-site-has-accessible-structure-semantic-headings-labeled-form-inputs-keyboard-navigable-links-buttons",
+      "title": "Add basic SEO and sharing metadata for \"Patni Naturals\" (page title, description, favicon if available) and ensure the site has accessible structure (semantic headings, labeled form inputs, keyboard navigable links/buttons).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-brand-appropriate-static-images-as-frontend-assets-and-use-them-in-the-site-ui-logo-and-hero-banner-imagery-store-generated-images-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend",
+      "title": "Generate and include brand-appropriate static images as frontend assets, and use them in the site UI (logo and hero/banner imagery). Store generated images under frontend/public/assets/generated and reference them directly from the frontend.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a business website for the masala/spices brand Patni Naturals",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement backend storage and API for contact inquiries in the single Motoko actor, including a method to create an inquiry and a method to list inquiries (for debugging/local verification).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Patni Naturals",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

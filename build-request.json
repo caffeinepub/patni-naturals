@@ -1,0 +1,161 @@
+{
+  "kind": "build_request",
+  "title": "Patni Naturals masala business website",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a responsive marketing website for the masala/spices business named \"Patni Naturals\" with English user-facing copy and the following pages/sections: Home (hero + key value proposition), About (brand story), Products (list of masala/spice offerings), Quality/Process (high-level sourcing/quality notes), and Contact (business contact details + inquiry form).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a website for masala business \nName is - Patni naturals"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Site renders correctly on mobile, tablet, and desktop screen sizes.",
+        "Primary navigation links scroll to or route to Home, About, Products, Quality/Process, and Contact sections/pages.",
+        "All visible brand name text uses the spelling \"Patni Naturals\".",
+        "All user-facing text is in English."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a coherent visual theme appropriate for a spice/masala brand and apply it consistently across the site (colors, typography, spacing, buttons, cards, and section styling). Do not use a blue-and-purple color scheme.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a website for masala business"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent, distinct theme is applied across all pages/sections (not default styling).",
+        "Theme avoids blue-and-purple as the primary palette.",
+        "Typography scale and spacing feel consistent across headings, body text, and UI elements."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add a Products section/page that supports multiple product entries (name, short description, and optional attributes like \"Spice level\", \"Best for\", or \"Packaging\") and displays them as responsive cards with clear hierarchy.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a website for masala business"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Products are displayed as a responsive grid/list of cards.",
+        "Each product card shows at minimum a product name and short description.",
+        "Products render cleanly on small screens without overflow or unreadable text."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a Contact section/page with an inquiry form (name, phone/email, message). Submitting the form should store the inquiry in the backend canister and show a success/failure state in the UI.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a website for masala business"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Inquiry form includes fields: name, phone or email, and message, with basic validation (required fields).",
+        "On submit, the frontend calls a backend method and shows a loading state.",
+        "On success, the form clears and a success confirmation is shown.",
+        "On failure, an error message is shown and the form input is preserved.",
+        "Submitted inquiries persist in the canister (survive page refresh)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement backend storage and API for contact inquiries in the single Motoko actor, including a method to create an inquiry and a method to list inquiries (for debugging/local verification).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a website for masala business"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes an update method to add an inquiry record with timestamp.",
+        "Backend exposes a query method to return the list of stored inquiries.",
+        "Data model is stable-compatible for future upgrades (use stable storage patterns)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add basic SEO and sharing metadata for \"Patni Naturals\" (page title, description, favicon if available) and ensure the site has accessible structure (semantic headings, labeled form inputs, keyboard navigable links/buttons).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Name is - Patni naturals"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Document title includes \"Patni Naturals\".",
+        "Meta description is present and in English.",
+        "Form inputs have visible labels and/or accessible names.",
+        "Keyboard navigation works for main navigation and form submission."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Generate and include brand-appropriate static images as frontend assets, and use them in the site UI (logo and hero/banner imagery). Store generated images under frontend/public/assets/generated and reference them directly from the frontend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create a website for masala business"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are present under frontend/public/assets/generated.",
+        "The logo image is displayed in the header/navigation and/or footer.",
+        "A hero/banner image is displayed on the Home section/page.",
+        "No backend endpoints are used to serve static images."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use the pre-injected React + TypeScript + Tailwind + React Query frontend stack.",
+    "Do not modify files under frontend/src/components/ui (compose them instead).",
+    "Do not edit immutable hook files/paths listed by the system context; use them as-is.",
+    "Backend must remain a single Motoko actor and keep all logic in the main actor file.",
+    "Do not add third-party auth providers; Internet Identity is the only supported auth option (and is not required for this request).",
+    "Do not integrate external email/SMS services; contact inquiries must be stored in-canister if persistence is needed."
+  ],
+  "nonGoals": [
+    "E-commerce checkout, payments, order management, or shipping calculations.",
+    "Real-time chat or WhatsApp/SMS messaging integrations.",
+    "Multi-language/localization support (English only unless requested later).",
+    "Admin dashboard with authentication/authorization (not requested).",
+    "External database or third-party CRM integration."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal brand logo mark with wordmark, warm spice-toned palette (patni-naturals-logo.dim_512x512.png)",
+      "Wide hero banner featuring spices/masala ingredients in an elegant, clean composition (patni-naturals-hero.dim_1600x700.png)",
+      "Set of 4 simple spice-themed outline icons (mortar-pestle, chili, turmeric, cumin) in a consistent style (spice-icons-set.dim_512x512.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-marketing-website-for-the-masala-spices-business-named-patni-naturals-with-english-user-facing-copy-and-the-following-pages-sections-home-hero-key-value-proposition-about-brand-story-products-list-of-masala-spice-offerings-quality-process-high-level-sourcing-quality-notes-and-contact-business-contact-details-inquiry-form",
+      "featureTitle": "Create a responsive marketing website for the masala/spices business named \"Patni Naturals\" with English user-facing copy and the following pages/sections: Home (hero + key value proposition), About (brand story), Products (list of masala/spice offerings), Quality/Process (high-level sourcing/quality notes), and Contact (business contact details + inquiry form).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/site/Footer.tsx",
+        "frontend/src/components/site/HeaderNav.tsx",
+        "frontend/src/components/site/sections/AboutSection.tsx",
+        "frontend/src/components/site/sections/ContactSection.tsx",
+        "frontend/src/components/site/sections/HomeSection.tsx",
+        "frontend/src/components/site/sections/ProductsSection.tsx",
+        "frontend/src/components/site/sections/QualitySection.tsx",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-coherent-visual-theme-appropriate-for-a-spice-masala-brand-and-apply-it-consistently-across-the-site-colors-typography-spacing-buttons-cards-and-section-styling-do-not-use-a-blue-and-purple-color-scheme",
+      "featureTitle": "Implement a coherent visual theme appropriate for a spice/masala brand and apply it consistently across the site (colors, typography, spacing, buttons, cards, and section styling). Do not use a blue-and-purple color scheme.",
+      "files": [
+        "frontend/src/components/site/ContactForm.tsx",
+        "frontend/src/components/site/ProductCard.tsx",
+        "frontend/src/components/site/Section.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-products-section-page-that-supports-multiple-product-entries-name-short-description-and-optional-attributes-like-spice-level-best-for-or-packaging-and-displays-them-as-responsive-cards-with-clear-hierarchy",
+      "featureTitle": "Add a Products section/page that supports multiple product entries (name, short description, and optional attributes like \"Spice level\", \"Best for\", or \"Packaging\") and displays them as responsive cards with clear hierarchy.",
+      "files": [
+        "frontend/src/components/site/ProductCard.tsx",
+        "frontend/src/components/site/sections/ProductsSection.tsx",
+        "frontend/src/content/products.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-contact-section-page-with-an-inquiry-form-name-phone-email-message-submitting-the-form-should-store-the-inquiry-in-the-backend-canister-and-show-a-success-failure-state-in-the-ui",
+      "featureTitle": "Add a Contact section/page with an inquiry form (name, phone/email, message). Submitting the form should store the inquiry in the backend canister and show a success/failure state in the UI.",
+      "files": [
+        "frontend/src/components/site/ContactForm.tsx",
+        "frontend/src/components/site/sections/ContactSection.tsx",
+        "frontend/src/hooks/useSaveContactInquiry.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-seo-and-sharing-metadata-for-patni-naturals-page-title-description-favicon-if-available-and-ensure-the-site-has-accessible-structure-semantic-headings-labeled-form-inputs-keyboard-navigable-links-buttons",
+      "featureTitle": "Add basic SEO and sharing metadata for \"Patni Naturals\" (page title, description, favicon if available) and ensure the site has accessible structure (semantic headings, labeled form inputs, keyboard navigable links/buttons).",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/site/ContactForm.tsx",
+        "frontend/src/components/site/HeaderNav.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-brand-appropriate-static-images-as-frontend-assets-and-use-them-in-the-site-ui-logo-and-hero-banner-imagery-store-generated-images-under-frontend-public-assets-generated-and-reference-them-directly-from-the-frontend",
+      "featureTitle": "Generate and include brand-appropriate static images as frontend assets, and use them in the site UI (logo and hero/banner imagery). Store generated images under frontend/public/assets/generated and reference them directly from the frontend.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/components/site/HeaderNav.tsx",
+        "frontend/src/components/site/sections/HomeSection.tsx",
+        "frontend/src/components/site/sections/QualitySection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

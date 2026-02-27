@@ -1,0 +1,19 @@
+{
+  "frontend/src/index.css": "Global styles with warm spice-themed OKLCH color palette (saffron, terracotta, cinnamon tones), typography settings, and accessibility focus styles for the Patni Naturals brand.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom fonts (Inter, Playfair Display), warm color tokens, custom shadows, and fade-in animations for the spice brand aesthetic.",
+  "frontend/src/App.tsx": "Main application component that renders the single-page layout with header navigation, all content sections (Home, About, Products, Quality, Contact), and footer.",
+  "frontend/src/components/site/HeaderNav.tsx": "Responsive header navigation with logo, smooth-scrolling menu links, mobile hamburger menu, and scroll-based background transparency effects.",
+  "frontend/src/components/site/Footer.tsx": "Footer component with brand info, quick links, social media icons, contact details, and attribution including dynamic year and caffeine.ai link with UTM tracking.",
+  "frontend/src/components/site/Section.tsx": "Reusable section wrapper component that provides consistent padding, max-width container, and optional muted background styling for all page sections.",
+  "frontend/src/components/site/sections/HomeSection.tsx": "Hero section with background image overlay, headline, value proposition, and call-to-action buttons that scroll to products and contact sections.",
+  "frontend/src/components/site/sections/AboutSection.tsx": "About section featuring brand story narrative and three value proposition cards (Natural & Pure, Premium Quality, Made with Care) with icons.",
+  "frontend/src/components/site/sections/ProductsSection.tsx": "Products section that renders a responsive grid of product cards using data from the products content file.",
+  "frontend/src/components/site/sections/QualitySection.tsx": "Quality promise section with two-column layout featuring quality points checklist and decorative spice icons image with gradient accents.",
+  "frontend/src/components/site/sections/ContactSection.tsx": "Contact section with two-column layout displaying contact information (email, phone, location, hours) and the inquiry form component.",
+  "frontend/src/components/site/ProductCard.tsx": "Product card component that displays product name, description, spice level with flame icon, best uses, and packaging options with hover effects.",
+  "frontend/src/components/site/ContactForm.tsx": "Contact inquiry form with name, phone/email, and message fields, form validation, loading states, success confirmation, and error handling that preserves input on failure.",
+  "frontend/src/content/products.ts": "Static product data file containing typed array of 9 masala products with names, descriptions, spice levels, best uses, and packaging information.",
+  "frontend/src/hooks/useQueries.ts": "React Query hook for fetching contact entries from the backend using the actor instance.",
+  "frontend/src/hooks/useSaveContactInquiry.ts": "React Query mutation hook for submitting contact form data to the backend and invalidating the contacts cache on success.",
+  "frontend/index.html": "HTML entry point with SEO metadata (title, description), favicon reference to logo asset, and Google Fonts preconnect for Inter and Playfair Display fonts."
+}
